@@ -12,6 +12,7 @@ requirements = python3,pygame
 # Orientation: landscape, portrait, or all
 orientation = landscape
 fullscreen = 1
+android.accept_sdk_license = True
 
 # Android permissions (uncomment if needed)
 # android.permissions = INTERNET,VIBRATE
