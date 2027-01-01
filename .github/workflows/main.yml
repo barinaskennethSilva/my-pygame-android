@@ -33,7 +33,12 @@ jobs:
           sudo ln -sf $SDK/cmdline-tools/latest/bin/sdkmanager $SDK/tools/bin/sdkmanager
 
       - name: Build
-        run: buildozer -v android debug
+        shell: bash
+        run: buildozer -v android debug 2>&1 | tee build.log
+
+      - name: Show real error
+        if: failure()
+        run: grep -n -B15 -A5 -E "error:|fatal error" build.log | head -n 150
 
       - uses: actions/upload-artifact@v4
         with:
