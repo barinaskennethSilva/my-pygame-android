@@ -1,19 +1,40 @@
+
 [app]
-title = My Game
-package.name = mygame
+
+title = My Python Application
+
+package.name = mypythonapp
+
 package.domain = org.example
+
 source.dir = .
-source.include_exts = py,png,jpg,wav,ogg,mp3,ttf,json
-version = 0.1
-requirements = python3,pygame
-orientation = landscape
-fullscreen = 1
-android.api = 33
-android.minapi = 21
-android.archs = arm64-v8a, armeabi-v7a
-android.accept_sdk_license = True
-p4a.branch = v2024.01.21
+
+source.include_exts = py,png,jpg,jpeg,kv,atlas,json,ttf
+
+version = 1.0
+
+requirements = python3,kivy
+
+orientation = portrait
+
+fullscreen = 0
+
 
 [buildozer]
+
 log_level = 2
-warn_on_root = 0
+
+warn_on_root = 1
+
+
+[app]
+
+android.permissions = INTERNET
+
+android.api = 33
+
+android.minapi = 23
+
+android.archs = arm64-v8a
+
+android.accept_sdk_license = True
