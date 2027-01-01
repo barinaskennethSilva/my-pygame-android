@@ -24,6 +24,14 @@ jobs:
       - name: Install Buildozer
         run: pip install buildozer==1.5.0 cython==0.29.34 setuptools
 
+      - name: Prepare Android SDK
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          $SDK/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;34.0.0"
+          sudo mkdir -p $SDK/tools/bin
+          sudo ln -sf $SDK/cmdline-tools/latest/bin/sdkmanager $SDK/tools/bin/sdkmanager
+
       - name: Build
         run: buildozer -v android debug
 
