@@ -14,6 +14,12 @@ orientation = landscape
 fullscreen = 1
 android.accept_sdk_license = True
 
+# Pin stable Android SDK & Build-Tools (fixes Aidl / 38.0.0rc2 error)
+android.api = 33
+android.minapi = 21
+android.sdk = 33
+android.build_tools = 33.0.2
+
 # Android permissions (uncomment if needed)
 # android.permissions = INTERNET,VIBRATE
 
